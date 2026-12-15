@@ -1,15 +1,20 @@
 'use strict';
 
-// Google Tag устанавливается отдельно в head каждой HTML-страницы.
+// Отслеживание отправки формы
+const leadForm = document.querySelector('#lead-form');
 
-const form = document.querySelector('#contact-form');
-
-if (form) {
-  form.addEventListener('submit', (event) => {
+if (leadForm) {
+  leadForm.addEventListener('submit', (event) => {
     event.preventDefault();
+
+    if (typeof gtag === 'function') {
+      gtag('event', 'generate_lead', {
+        lead_source: 'contact_form',
+      });
+    }
+
     document.querySelector('#form-status').textContent =
-      'Готово! Учебная форма проверена. Данные никуда не отправлены.';
-    form.reset();
+      'Учебная форма проверена. Данные не отправлены.';
   });
 }
 
